@@ -1,116 +1,118 @@
 # Mini Route Navigator
 
-A web-based route navigation application that finds and compares routes between cities using **Breadth-First Search (BFS)** and **Dijkstra's Shortest Path Algorithm**.
+A Java and Spring Boot route navigation project that finds and compares paths between cities using **BFS (Fewest Hops)** and **Dijkstra's Algorithm (Shortest Distance)**. Includes both an interactive CLI and a web UI backed by a REST API.
 
-The application uses Java and Spring Boot for backend route calculations and AngularJS for the frontend interface.
+## Screenshots
 
-## Project Overview
+### Web UI
+Side-by-side comparison of BFS and Dijkstra routes using city dropdowns.
 
-Mini Route Navigator allows users to select a starting city and destination city and compare two different routing algorithms.
+![Web UI Screenshot](screenshots/web-ui.jpg)
 
-- **BFS:** Finds a route with the fewest number of road connections (hops).
-- **Dijkstra:** Finds a route with the minimum total travel distance.
+### CLI Demo
+Interactive terminal output comparing routes between cities (e.g., Chennai → Madurai and Vellore → Trichy).
 
-The application displays the calculated route, total distance in kilometres, and number of hops.
+![CLI Demo Screenshot](screenshots/cli-demo.jpg)
 
-## Technologies Used
+## Features
 
-| Technology | Purpose |
+- **Weighted City Graph (`CityGraph.java`):** Adjacency list representation storing cities and two-way road distances.
+- **BFS — Fewest Hops (`RouteFinder.java`):** Finds the route with the minimum number of road connections in \(O(V + E)\) time.
+- **Dijkstra's Algorithm — Shortest Distance (`RouteFinder.java`):** Uses a Min-Heap (`PriorityQueue`) to find the shortest total distance path in \(O((V + E)\log V)\) time.
+- **City Autocomplete (`CityTrie.java`):** Prefix-based city name lookup using a Trie.
+- **Route Caching (`LRUCache.java`):** Custom LRU cache for storing repeated route queries.
+- **REST API & Web Interface:** Spring Boot 3.5.7 backend (`NavigatorController.java`, `NavigationService.java`) connected to a web UI (`index.html`, `style.css`, `script.js`).
+- **Interactive CLI (`Main.java`):** Runs a built-in demo (Chennai → Madurai) and supports interactive city queries.
+
+## Sample Output
+
+### CLI Demo: Chennai → Madurai
+
+**BFS (Fewest Hops)**
+
+```text
+Chennai -> Vellore -> Salem -> Madurai
+Distance: 585 km | Hops: 3
+```
+
+**Dijkstra (Shortest Distance)**
+
+```text
+Chennai -> Villupuram -> Trichy -> Madurai
+Distance: 465 km | Hops: 3
+```
+
+### Interactive CLI Query: Vellore → Trichy
+
+```text
+BFS & Dijkstra:
+Vellore -> Chennai -> Villupuram -> Trichy
+Distance: 470 km | Hops: 3
+```
+
+### Web UI: Coimbatore → Kanchipuram
+
+```text
+BFS & Dijkstra:
+Coimbatore -> Salem -> Vellore -> Kanchipuram
+Distance: 450 km | Hops: 3
+```
+
+## Tech Stack
+
+| Category | Technologies |
 |---|---|
-| Java 17 | Backend programming |
-| Spring Boot | REST API development |
-| Maven | Dependency management and build tool |
-| AngularJS 1.8.2 | Frontend application logic |
-| HTML5 | Webpage structure |
-| CSS3 | User interface styling |
-| JavaScript | Frontend functionality |
-| Git and GitHub | Version control |
+| Backend | Java 17, Spring Boot 3.5.7, Spring Web |
+| Build Tool | Apache Maven |
+| Frontend | HTML5, CSS3, JavaScript |
+| Framework | AngularJS 1.8.2 |
+| Graph Representation | Adjacency List |
+| Algorithms | BFS, Dijkstra's Algorithm |
+| Data Structures | Min-Heap, Trie, LRU Cache |
+| Version Control | Git, GitHub |
 
 ## Project Structure
 
 ```text
-mini-route-navigator/
+Mini-Route-Navigator/
 │
 ├── backend/
-│   ├── pom.xml
-│   └── src/
-│       └── main/
-│           ├── java/
-│           │   └── navigator/
-│           │       ├── NavigatorApplication.java
-│           │       ├── NavigatorController.java
-│           │       ├── CityGraph.java
-│           │       ├── Edge.java
-│           │       ├── RouteFinder.java
-│           │       ├── RouteResult.java
-│           │       ├── NavigationService.java
-│           │       ├── LRUCache.java
-│           │       └── CityTrie.java
-│           │
-│           └── resources/
-│               └── application.properties
+│   └── pom.xml
 │
 ├── frontend/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
 │
-├── README.md
-└── .gitignore
+├── src/
+│   └── navigator/
+│       ├── CityGraph.java
+│       ├── CityTrie.java
+│       ├── Edge.java
+│       ├── LRUCache.java
+│       ├── Main.java
+│       ├── NavigationService.java
+│       ├── NavigatorController.java
+│       ├── RouteFinder.java
+│       └── RouteResult.java
+│
+├── screenshots/
+│   ├── web-ui.jpg
+│   └── cli-demo.jpg
+│
+└── README.md
 ```
 
-## Algorithms Implemented
-
-### 1. Breadth-First Search (BFS)
-
-BFS explores the graph level by level to find a path with the fewest road connections.
-
-**Purpose:** Find the route with the minimum number of hops.
-
-### 2. Dijkstra's Algorithm
-
-Dijkstra's algorithm calculates the shortest path in a weighted graph using road distances.
-
-**Purpose:** Find the route with the minimum total distance.
-
-## Sample Network
-
-The application currently uses a sample road network connecting cities in Tamil Nadu.
-
-- Chennai
-- Kanchipuram
-- Vellore
-- Villupuram
-- Salem
-- Coimbatore
-- Trichy
-- Thanjavur
-- Madurai
-- Tirunelveli
-
-## How to Run the Project
+## How to Run Locally
 
 ### Prerequisites
-
-Install the following:
 
 - Java JDK 17
 - Apache Maven
 - Visual Studio Code
-- A modern web browser
 - VS Code Live Server extension
 
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/mini-route-navigator.git
-```
-
-```bash
-cd mini-route-navigator
-```
-
-### Step 2: Start the Backend
+### 1. Run the Backend (Spring Boot)
 
 Navigate to the backend directory:
 
@@ -118,77 +120,53 @@ Navigate to the backend directory:
 cd backend
 ```
 
-Run the Spring Boot application:
+Start the Spring Boot application:
 
 ```bash
 mvn spring-boot:run
 ```
 
-The backend starts at:
+The backend runs at:
 
 ```text
 http://localhost:8080
 ```
 
-### Step 3: Start the Frontend
+### 2. Run the Web UI
 
 1. Open the `frontend` folder in Visual Studio Code.
 2. Open `index.html`.
 3. Right-click and select **Open with Live Server**.
-4. The application will open in your browser.
 
-### Step 4: Find a Route
+The frontend runs at:
 
-1. Select a starting city.
-2. Select a destination city.
-3. Click the **Find Route** button.
-4. Compare the BFS and Dijkstra results.
-
-## REST API Endpoints
-
-The Spring Boot backend provides the following endpoints:
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/cities` | Retrieves available cities |
-| GET | `/api/routes?start=Vellore&destination=Trichy` | Calculates and returns BFS and Dijkstra routes |
-
-### Example API Response
-
-```json
-{
-  "bfs": {
-    "path": "Vellore -> Chennai -> Villupuram -> Trichy",
-    "distance": 470,
-    "hops": 3
-  },
-  "dijkstra": {
-    "path": "Vellore -> Chennai -> Villupuram -> Trichy",
-    "distance": 470,
-    "hops": 3
-  }
-}
+```text
+http://127.0.0.1:5500/frontend/index.html
 ```
 
-## Application Workflow
+### 3. Run the CLI Version
 
-1. The user selects the starting city and destination city.
-2. AngularJS sends an HTTP request to the Spring Boot backend.
-3. The backend receives the request through `NavigatorController`.
-4. The `RouteFinder` class executes BFS and Dijkstra algorithms.
-5. The backend returns the route results in JSON format.
-6. AngularJS displays the results on the webpage.
+From the project root directory:
 
-## Future Improvements
+Compile the Java files:
 
-- Add an interactive map with city markers.
-- Highlight calculated routes visually.
-- Expand the road network with additional cities.
-- Add route comparison and improved navigation features.
-- Improve the user interface and responsiveness.
+```bash
+javac -d out src/navigator/*.java
+```
 
-## Author
+Run the CLI application:
 
-**Your Name**
+```bash
+java -cp out navigator.Main
+```
 
-Mini Route Navigator – A Java and AngularJS-based route navigation project.
+## Planned Enhancements
+
+- Migrate the frontend to Angular with TypeScript.
+- Add unit tests using JUnit 5.
+- Implement Union-Find (Disjoint Set Union) and Kruskal's Minimum Spanning Tree algorithm.
+- Implement A* search for efficient route finding.
+
+---
+
+**Mini Route Navigator** — Comparing routes through graph algorithms.
