@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run Mini Route Navigator",
+      "request": "launch",
+      "mainClass": "navigator.Main",
+      "console": "integratedTerminal"
+    }
+  ]
+}
