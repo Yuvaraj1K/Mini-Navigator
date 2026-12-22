@@ -4,15 +4,11 @@ A Java and Spring Boot route navigation project that finds and compares paths be
 
 ## Screenshots
 
-### Web UI
-Side-by-side comparison of BFS and Dijkstra routes using city dropdowns.
+### Web Application
+![Mini Route Navigator Web UI](screenshots/web-ui.jpg)
 
-![Web UI Screenshot](screenshots/web-ui.jpg)
-
-### CLI Demo
-Interactive terminal output comparing routes between cities (e.g., Chennai → Madurai and Vellore → Trichy).
-
-![CLI Demo Screenshot](screenshots/cli-demo.jpg)
+### Console Output
+![Mini Route Navigator CLI](screenshots/cli-demo.jpg)
 
 ## Features
 
