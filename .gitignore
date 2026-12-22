@@ -1,0 +1,18 @@
+
+# Java compiled files
+*.class
+out/
+
+# Maven
+backend/target/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
